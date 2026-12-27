@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Illustrated portrait of a client">
+  <defs>
+    <radialGradient id="bg" cx="58%" cy="26%" r="86%">
+      <stop offset="0" stop-color="#3c3f38"/>
+      <stop offset="0.55" stop-color="#252823"/>
+      <stop offset="1" stop-color="#141614"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ecdfb2" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#ecdfb2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="50%" cy="44%" r="72%">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.5"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cbb79a"/>
+      <stop offset="0.55" stop-color="#b09a7c"/>
+      <stop offset="1" stop-color="#82705a"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3f37"/>
+      <stop offset="1" stop-color="#111312"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4ecc8" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ecdfb2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="350" cy="175" r="230" fill="url(#glow)"/>
+  <path d="M96 600 C104 486 178 424 300 424 C422 424 496 486 504 600 Z" fill="url(#coat)"/>
+  <path d="M256 438 L300 544 L344 438 L320 426 L300 488 L280 426 Z" fill="#1e221e"/>
+  <path d="M264 352 L264 432 C264 454 336 454 336 432 L336 352 Z" fill="#9c8768"/>
+  <ellipse cx="300" cy="294" rx="94" ry="114" fill="url(#skin)"/>
+  <path d="M200 292 C192 212 236 156 300 156 C364 156 408 212 400 292 C392 250 364 226 300 226 C236 226 208 250 200 292 Z" fill="#9b978c"/>
+  <path d="M198 300 C186 344 196 380 214 398 C210 360 212 326 216 300 Z" fill="#9b978c"/>
+  <path d="M402 300 C414 344 404 380 386 398 C390 360 388 326 384 300 Z" fill="#9b978c"/>
+  <ellipse cx="204" cy="302" rx="13" ry="21" fill="#9c8768"/>
+  <ellipse cx="396" cy="302" rx="13" ry="21" fill="#9c8768"/>
+  <path d="M212 208 C182 250 180 332 208 386" stroke="url(#rim)" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.8"/>
+  <path d="M248 358 C274 392 326 392 352 358 C342 404 258 404 248 358 Z" fill="#6f5c41" opacity="0.3"/>
+  <path d="M252 290 q18 -10 36 0" stroke="#5d4c37" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M312 290 q18 -10 36 0" stroke="#5d4c37" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M300 304 v26 q0 8 10 10" stroke="#8a7355" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M274 352 q26 15 52 0" stroke="#7a5f47" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="252" cy="290" r="36" fill="none" stroke="#c9b393" stroke-width="3" opacity="0.55"/>
+  <circle cx="348" cy="290" r="36" fill="none" stroke="#c9b393" stroke-width="3" opacity="0.55"/>
+  <path d="M288 290 h24" stroke="#c9b393" stroke-width="3" opacity="0.55"/>
+  <rect width="600" height="600" fill="url(#vig)"/>
+</svg>

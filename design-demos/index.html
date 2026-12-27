@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design directions — comparison</title>
+    <style>
+      :root {
+        --bg: #0b0d0e;
+        --line: #262a2c;
+        --ink: #e8e6e1;
+        --mute: #8b9196;
+        --accent: #e4572e;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0; display: flex; flex-direction: column;
+        background: var(--bg); color: var(--ink);
+        font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      }
+      header {
+        display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+        padding: 10px 16px; border-bottom: 1px solid var(--line); background: #0e1112;
+      }
+      .title { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+      .title span { color: var(--mute); font-weight: 500; letter-spacing: 0.04em; text-transform: none; margin-left: 8px; }
+      nav { display: flex; gap: 6px; margin-left: auto; }
+      button, .ext {
+        appearance: none; border: 1px solid var(--line); background: #141819; color: var(--ink);
+        font: inherit; font-size: 12px; padding: 7px 13px; cursor: pointer; text-decoration: none;
+        border-radius: 3px; letter-spacing: 0.02em;
+      }
+      button:hover, .ext:hover { border-color: #3a4245; background: #191e20; }
+      button[aria-pressed="true"] { background: var(--ink); color: #0b0d0e; border-color: var(--ink); font-weight: 700; }
+      .ext { margin-left: 6px; color: var(--mute); }
+      main { flex: 1; min-height: 0; background: #f4f1ea; }
+      iframe { width: 100%; height: 100%; border: 0; display: block; }
+      .hint { padding: 6px 16px; border-top: 1px solid var(--line); font-size: 11px; color: var(--mute); background: #0e1112; }
+      .hint kbd { border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font-size: 10px; }
+      @media (max-width: 640px) {
+        .title span { display: none; }
+        nav { margin-left: 0; width: 100%; }
+        button { flex: 1; padding: 8px 6px; }
+      }
+
+            </style>
+  </head>
+  <body>
+    <header>
+      <div class="title">Design directions<span>Verityn Recovery Group · simulation</span></div>
+      <nav>
+        <button type="button" data-src="a-regulator.html" aria-pressed="true">A · Regulator's file</button>
+        <button type="button" data-src="b-dossier.html" aria-pressed="false">B · Audit dossier</button>
+        <button type="button" data-src="c-prospectus.html" aria-pressed="false">C · Gilded prospectus</button>
+        <a class="ext" id="ext" href="a-regulator.html" target="_blank" rel="noopener">Open ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <iframe id="stage" src="a-regulator.html" title="Design direction preview"></iframe>
+    </main>
+
+    <div class="hint">
+      Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> to switch. Each direction is a single self-contained page —
+      the winning one gets applied across all four real pages.
+    </div>
+
+    <script src="index.js" defer></script>
+  </body>
+</html>

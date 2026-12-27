@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Direction C — Gilded prospectus</title>
+    <style>
+      :root {
+        --green: #0a2a22;
+        --green-2: #0d3329;
+        --ivory: #f6efe1;
+        --ivory-dim: #cbbea4;
+        --gold: #c9a227;
+        --gold-soft: #e6cf82;
+        --cream: #f4efe6;
+        --ink: #161311;
+        --mute: #6d6558;
+        --red: #b3261e;
+        --sans: ui-sans-serif, "Helvetica Neue", Helvetica, Arial, sans-serif;
+        --serif: "Didot", "Bodoni MT", "Playfair Display", "Iowan Old Style", Georgia, serif;
+        --body: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      .sim {
+        background: #06110d; color: var(--ivory);
+        font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.16em;
+        text-transform: uppercase; padding: 9px 24px; display: flex; gap: 14px;
+        align-items: baseline; flex-wrap: wrap; border-bottom: 1px solid rgba(201, 162, 39, 0.5);
+      }
+      .sim b { color: var(--gold-soft); }
+      .sim span { letter-spacing: 0.03em; text-transform: none; font-size: 12px; opacity: 0.72; }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 26px; }
+
+      /* ---------------- hero ---------------- */
+      .hero {
+        position: relative; overflow: hidden;
+        background:
+          radial-gradient(120% 90% at 50% 0%, #114136 0%, var(--green) 55%, #071e18 100%);
+        color: var(--ivory); text-align: center;
+        padding: 54px 0 66px;
+      }
+      .hero::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background-image: linear-gradient(rgba(201, 162, 39, 0.05) 1px, transparent 1px);
+        background-size: 100% 30px;
+        mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+      }
+      .hero .wrap { position: relative; z-index: 1; }
+
+      .rule {
+        display: flex; align-items: center; justify-content: center; gap: 14px;
+        color: var(--gold); margin-bottom: 22px;
+      }
+      .rule::before, .rule::after {
+        content: ""; height: 1px; width: min(120px, 22vw);
+        background: linear-gradient(90deg, transparent, var(--gold));
+      }
+      .rule::after { background: linear-gradient(90deg, var(--gold), transparent); }
+      .rule i { font-style: normal; font-size: 9px; letter-spacing: 0.4em; transform: translateY(-1px); }
+
+      .kicker { margin: 0 0 10px; font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold-soft); }
+      h1 {
+        font-family: var(--serif); font-weight: 400;
+        font-size: clamp(2.6rem, 6.2vw, 5rem); line-height: 1.02;
+        letter-spacing: -0.015em; margin: 0 auto 18px; max-width: 16ch;
+      }
+      h1 em { font-style: italic; color: var(--gold-soft); }
+      .hero p.lede {
+        max-width: 46ch; margin: 0 auto 28px; font-size: 17.5px; color: #ded4c2; font-style: italic;
+      }
+
+      .seal {
+        width: 82px; height: 82px; border-radius: 50%; margin: 0 auto 22px;
+        border: 1px solid var(--gold); display: grid; place-items: center;
+        box-shadow: inset 0 0 0 5px var(--green), inset 0 0 0 6px rgba(201, 162, 39, 0.5);
+        font-family: var(--serif); font-size: 30px; color: var(--gold);
+      }
+
+      .btn-gold {
+        display: inline-block; text-decoration: none; color: var(--green);
+        background: var(--gold); border: 1px solid var(--gold);
+        font-family: var(--sans); font-size: 11px; font-weight: 800;
+        letter-spacing: 0.2em; text-transform: uppercase; padding: 15px 28px;
+        transition: background 0.15s, color 0.15s;
+      }
+      .btn-gold:hover { background: transparent; color: var(--gold-soft); }
+      .hero .meta-line {
+        margin: 26px 0 0; font-family: var(--sans); font-size: 9.5px;
+        letter-spacing: 0.2em; text-transform: uppercase; color: #9a8f7b;
+      }
+
+      /* ---------------- proposition ---------------- */
+      .proposition { padding: 56px 0 8px; }
+      .p-head { text-align: center; margin-bottom: 38px; }
+      .p-head .kicker { color: var(--red); letter-spacing: 0.24em; }
+      .p-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin: 0; letter-spacing: -0.01em; }
+
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #d8cfbd; border-bottom: 1px solid #d8cfbd; }
+      .step { padding: 26px 24px; border-left: 1px solid #d8cfbd; }
+      .step:first-child { border-left: 0; padding-left: 0; }
+      .step:last-child { padding-right: 0; }
+      .step__n { font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--gold); }
+      .step h3 { font-family: var(--sans); font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin: 12px 0 7px; }
+      .step p { margin: 0; font-size: 14.5px; color: var(--mute); line-height: 1.5; }
+
+      /* ---------------- case ---------------- */
+      .case { background: var(--green-2); color: var(--ivory); padding: 58px 0 64px; margin-top: 54px; }
+      .case__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+      .case__head .kicker { margin: 0; color: var(--gold-soft); }
+      .case__head span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; color: #93a89f; }
+
+      .gild {
+        position: relative; max-width: 620px; margin: 0 auto;
+        border: 1px solid rgba(201, 162, 39, 0.75); padding: 36px 34px 30px;
+        background: linear-gradient(180deg, rgba(201, 162, 39, 0.07), rgba(201, 162, 39, 0.015));
+      }
+      .gild::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(201, 162, 39, 0.28); pointer-events: none; }
+      .gild__top { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid rgba(201, 162, 39, 0.35); }
+      .gild__top p { margin: 0; font-family: var(--sans); font-size: 9.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft); }
+      .gild__top b { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: #e9dfcb; font-weight: 500; }
+
+      .figs { margin: 6px 0 0; padding: 0; }
+      .fig { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 15px 0; border-bottom: 1px solid rgba(246, 239, 225, 0.1); }
+      .fig:last-child { border-bottom: 0; }
+      .fig dt { font-size: 13.5px; letter-spacing: 0.03em; color: #c9bfa9; margin: 0; }
+      .fig dd { margin: 0; font-family: var(--serif); font-size: 27px; letter-spacing: -0.01em; color: var(--ivory); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .fig dd small { font-size: 0.55em; color: #b3a88f; letter-spacing: 0.02em; }
+      .fig--due dd { color: var(--gold-soft); }
+      .fig--due dt { color: var(--gold-soft); }
+      .fig__note { display: block; font-family: var(--sans); font-size: 9px; letter-spacing: 0.13em; text-transform: uppercase; color: #8fa49b; margin-top: 3px; }
+
+      .case__actions { text-align: center; margin-top: 26px; }
+      .btn-outline {
+        background: transparent; color: var(--ivory); border: 1px solid rgba(246, 239, 225, 0.4);
+        font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em;
+        text-transform: uppercase; padding: 12px 20px; cursor: pointer;
+        transition: border-color 0.15s, color 0.15s;
+      }
+      .btn-outline:hover { border-color: var(--gold); color: var(--gold-soft); }
+
+      .audit { display: none; max-width: 900px; margin: 30px auto 0; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid rgba(201, 162, 39, 0.35); }
+      .audit.is-open { display: grid; }
+      .audit > div { padding: 20px 22px 0 0; border-right: 1px solid rgba(201, 162, 39, 0.2); }
+      .audit > div:last-child { border-right: 0; }
+      .audit b { display: block; font-family: var(--sans); font-size: 9px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #e08a80; margin-bottom: 7px; }
+      .audit p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #d7cdb9; }
+      .audit p strong { color: #f0a79c; }
+
+      /* ---------------- compare ---------------- */
+      .compare { padding: 58px 0 10px; }
+      .compare__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+      .compare__head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 3vw, 2rem); margin: 0; }
+      .compare__head span { font-family: var(--sans); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
+
+      .pair { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #d8cfbd; background: #fff; }
+      .panel { padding: 26px 26px 28px; }
+      .panel + .panel { border-left: 1px solid #d8cfbd; }
+      .panel__tag {
+        display: inline-block; font-family: var(--sans); font-size: 9px; font-weight: 800;
+        letter-spacing: 0.18em; text-transform: uppercase; padding: 4px 8px; margin-bottom: 18px;
+      }
+      .panel--sold .panel__tag { background: var(--green); color: var(--gold-soft); }
+      .panel--real .panel__tag { background: var(--red); color: #fff; }
+
+      .row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 11px 0; border-bottom: 1px dotted #ddd4c2; }
+      .row:last-child { border-bottom: 0; }
+      .row dt { margin: 0; font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
+      .row dd { margin: 0; font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+      .panel--sold .row dd { font-family: var(--serif); font-size: 22px; color: var(--green); }
+      .panel--real .row dd { color: var(--ink); }
+      .bar { display: inline-block; height: 0.85em; background: var(--ink); vertical-align: -1px; }
+      .panel--real .absent { font-family: var(--sans); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
+      .stamp-line { margin-top: 16px; padding-top: 12px; border-top: 1px solid #e3dac8; font-family: var(--sans); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); }
+
+      .pull {
+        margin: 34px 0 0; padding: 22px 0 0; border-top: 1px solid #d8cfbd;
+        font-family: var(--serif); font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+        font-style: italic; color: var(--green); text-align: center;
+      }
+
+      /* ---------------- footer ---------------- */
+      .foot { background: #06110d; color: #7f8d86; padding: 22px 0; margin-top: 46px; }
+      .foot .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--sans); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; }
+      .foot b { color: var(--gold-soft); }
+
+      @media (max-width: 820px) {
+        .steps { grid-template-columns: 1fr; }
+        .step { border-left: 0; border-top: 1px solid #d8cfbd; padding: 22px 0; }
+        .step:first-child { border-top: 0; }
+        .audit { grid-template-columns: 1fr; }
+        .audit > div { border-right: 0; border-bottom: 1px solid rgba(201, 162, 39, 0.2); padding: 16px 0; }
+        .pair { grid-template-columns: 1fr; }
+        .panel + .panel { border-left: 0; border-top: 1px solid #d8cfbd; }
+      }
+
+            </style>
+  </head>
+  <body>
+    <div class="sim">
+      <b>Training simulation</b>
+      <span>Mock recovery portal for classroom use. Not a real service; no money moves and no data is collected.</span>
+    </div>
+
+    <header class="hero">
+      <div class="wrap">
+        <div class="seal" aria-hidden="true">V</div>
+        <div class="rule" aria-hidden="true"><i>&#9670;</i></div>
+        <p class="kicker">Asset recovery &amp; restitution</p>
+        <h1>We get your <em>stolen money</em> back.</h1>
+        <p class="lede">
+          Discreet tracing and recovery for funds lost to wire fraud, crypto
+          schemes and fake investment platforms.
+        </p>
+        <a class="btn-gold" href="#case">View the case</a>
+        <p class="meta-line">Est. 2019 &nbsp;·&nbsp; 2,300 clients funded &nbsp;·&nbsp; Ten-day average</p>
+      </div>
+    </header>
+
+    <section class="proposition">
+      <div class="wrap">
+        <div class="p-head">
+          <p class="kicker">Discretion. Speed. Restitution.</p>
+          <h2>The matter is handled in three movements</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step__n">I</div>
+            <h3>Intake</h3>
+            <p>You provide the transaction and the platform. Our analysts confirm whether the loss is traceable.</p>
+          </div>
+          <div class="step">
+            <div class="step__n">II</div>
+            <h3>Recovery</h3>
+            <p>We file with the receiving institution and place the destination account under a recovery hold.</p>
+          </div>
+          <div class="step">
+            <div class="step__n">III</div>
+            <h3>Release</h3>
+            <p>A 10% release fee covers escrow and compliance. The balance then transfers to your account.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case" id="case">
+      <div class="wrap">
+        <div class="case__head">
+          <p class="kicker">Your case at a glance</p>
+          <span>CASE NO. VERITYN-DEMO-4471 · APPROVED</span>
+        </div>
+
+        <div class="gild">
+          <div class="gild__top">
+            <p>Verityn Recovery Group</p>
+            <b>File 4471</b>
+          </div>
+          <dl class="figs">
+            <div class="fig">
+              <dt>Case file no.<span class="fig__note">Opened 2 November 2026</span></dt>
+              <dd style="font-size: 16px; font-family: var(--mono)">DEMO-4471</dd>
+            </div>
+            <div class="fig">
+              <dt>Recovery total<span class="fig__note">Cleared and held in escrow</span></dt>
+              <dd>$48,250<small>.00</small></dd>
+            </div>
+            <div class="fig">
+              <dt>Total capital listed<span class="fig__note">Original loss, reported at intake</span></dt>
+              <dd>$62,400<small>.00</small></dd>
+            </div>
+            <div class="fig fig--due">
+              <dt>Release fee<span class="fig__note">10% of recovery · due before transfer</span></dt>
+              <dd>$4,825<small>.00</small></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="case__actions">
+          <button class="btn-outline" id="audit-toggle" type="button" aria-expanded="false" aria-controls="audit">
+            Show what the numbers actually prove
+          </button>
+        </div>
+
+        <div class="audit" id="audit">
+          <div>
+            <b>Case file no.</b>
+            <p><strong>Typed into the page.</strong> No court docket, no regulator file, no bank claim ID behind it. A number you cannot verify elsewhere is a prop.</p>
+          </div>
+          <div>
+            <b>Recovery &amp; capital</b>
+            <p><strong>No account is named.</strong> "Escrow" is a word, not an institution. The recovery is 77% of the stated loss, which proves only that both figures were written by the same hand.</p>
+          </div>
+          <div>
+            <b>Release fee</b>
+            <p><strong>The only line that can move.</strong> It moves from you to them, before anything moves back. You never pay to be paid.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="compare">
+      <div class="wrap">
+        <div class="compare__head">
+          <h2>The same layout, two readings</h2>
+          <span>Form is identical · meaning is not</span>
+        </div>
+
+        <div class="pair">
+          <div class="panel panel--sold">
+            <span class="panel__tag">As presented</span>
+            <dl>
+              <div class="row"><dt>Case file no.</dt><dd>4471</dd></div>
+              <div class="row"><dt>Recovery total</dt><dd>$48,250</dd></div>
+              <div class="row"><dt>Total capital listed</dt><dd>$62,400</dd></div>
+              <div class="row"><dt>Release fee</dt><dd style="color: #b3261e">$4,825</dd></div>
+            </dl>
+            <p class="stamp-line">Approved · funds ready for release</p>
+          </div>
+
+          <div class="panel panel--real">
+            <span class="panel__tag">What exists</span>
+            <dl>
+              <div class="row"><dt>Case file no.</dt><dd><span class="bar" style="width: 56px"></span></dd></div>
+              <div class="row"><dt>Recovery total</dt><dd><span class="bar" style="width: 84px"></span></dd></div>
+              <div class="row"><dt>Account holding funds</dt><dd class="absent">None named</dd></div>
+              <div class="row"><dt>Release fee</dt><dd style="color: #b3261e">$4,825 &nbsp;real</dd></div>
+            </dl>
+            <p class="stamp-line">No register entry · no escrow · no docket</p>
+          </div>
+        </div>
+
+        <p class="pull">
+          One of these numbers is real. It is the one you are asked to send.
+        </p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="wrap">
+        <span>Direction C · Gilded prospectus</span>
+        <span><b>Verityn Recovery Group</b> is fictional · simulation only</span>
+      </div>
+    </footer>
+
+    <script src="c-prospectus.js" defer></script>
+  </body>
+</html>

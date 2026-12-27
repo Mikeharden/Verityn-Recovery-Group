@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Direction A — Regulator's file</title>
+    <style>
+      :root {
+        --paper: #f3f0e8;
+        --ink: #15120e;
+        --rule: #cfc7b6;
+        --mute: #6b6459;
+        --red: #a8281c;
+        --wash: #eee0da;
+        --sans: ui-sans-serif, "Helvetica Neue", Helvetica, Arial, sans-serif;
+        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+        --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: 17px;
+        line-height: 1.62;
+      }
+
+      .sim {
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--sans);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 9px 24px;
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        align-items: baseline;
+      }
+      .sim b { color: #f4c95d; letter-spacing: 0.18em; }
+      .sim span { letter-spacing: 0.04em; text-transform: none; font-size: 12px; opacity: 0.82; }
+
+      .sheet { max-width: 1060px; margin: 0 auto; padding: 0 28px 72px; }
+
+      /* masthead */
+      .masthead { position: relative; padding: 30px 0 18px; border-bottom: 3px solid var(--ink); }
+      .masthead__kicker {
+        font-family: var(--sans); font-size: 10.5px; font-weight: 700;
+        letter-spacing: 0.22em; text-transform: uppercase; color: var(--mute); margin: 0 0 8px;
+      }
+      .masthead h1.org {
+        font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 500;
+        letter-spacing: -0.015em; margin: 0; line-height: 1.1;
+      }
+      .masthead__sub { font-size: 14px; color: var(--mute); margin: 6px 0 0; font-style: italic; }
+      .stamp {
+        position: absolute; right: 4px; top: 22px;
+        font-family: var(--sans); font-size: 10px; font-weight: 800;
+        letter-spacing: 0.2em; text-transform: uppercase; color: var(--red);
+        border: 1.5px double var(--red); padding: 7px 11px; transform: rotate(-3.5deg);
+        opacity: 0.9; background: rgba(243, 240, 232, 0.6);
+      }
+
+      /* rows with marginal rail */
+      .row {
+        display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 34px;
+        padding: 40px 0; border-bottom: 1px solid var(--rule);
+      }
+      .rail {
+        font-family: var(--sans); font-size: 10px; font-weight: 700;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute);
+        padding-top: 9px; line-height: 1.5;
+      }
+      .rail b { display: block; color: var(--ink); font-size: 11px; margin-bottom: 3px; }
+
+      h2 { font-size: clamp(2.2rem, 5.4vw, 3.9rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.025em; margin: 0 0 18px; }
+      .deck { font-size: 18.5px; color: #3d382f; max-width: 46ch; margin: 0 0 20px; }
+      .byline { font-family: var(--sans); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); margin: 0 0 26px; }
+
+      .cta-row { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+      .btn {
+        display: inline-block; background: var(--ink); color: var(--paper);
+        font-family: var(--sans); font-size: 11px; font-weight: 700;
+        letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+        padding: 14px 22px; border: 1px solid var(--ink); transition: background 0.15s, color 0.15s;
+      }
+      .btn:hover { background: transparent; color: var(--ink); }
+      .link { font-size: 15px; color: var(--red); text-underline-offset: 3px; }
+
+      /* exhibit note */
+      .exhibit {
+        margin-top: 26px; padding: 16px 0 0; border-top: 1px solid var(--rule);
+        display: grid; grid-template-columns: 74px 1fr; gap: 16px; font-size: 14.5px; line-height: 1.55;
+      }
+      .exhibit__tag { font-family: var(--sans); font-size: 9.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); padding-top: 3px; }
+      .exhibit p { margin: 0 0 8px; }
+      .exhibit p:last-child { margin: 0; }
+      .exhibit strong { color: var(--red); }
+
+      /* ledger */
+      .case-head { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-bottom: 4px; }
+      .case-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin: 0; letter-spacing: -0.01em; }
+      .status { font-family: var(--sans); font-size: 10px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); border-bottom: 1px solid var(--red); padding-bottom: 2px; }
+      .case-sub { font-size: 13.5px; color: var(--mute); margin: 8px 0 18px; font-style: italic; }
+
+      table.ledger { width: 100%; border-collapse: collapse; }
+      .ledger th, .ledger td { text-align: left; padding: 15px 14px 15px 0; vertical-align: baseline; }
+      .ledger thead th {
+        font-family: var(--sans); font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em;
+        text-transform: uppercase; color: var(--mute); border-bottom: 1px solid var(--ink); padding-bottom: 9px;
+      }
+      .ledger tbody tr { border-bottom: 1px solid var(--rule); }
+      .ledger tbody th {
+        font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+        width: 26%; color: var(--ink);
+      }
+      .ledger td.detail { font-size: 14.5px; color: #4a443a; }
+      .ledger td.num {
+        text-align: right; font-variant-numeric: tabular-nums; font-size: 1.4rem;
+        letter-spacing: -0.01em; white-space: nowrap;
+      }
+      .ledger td.num.id { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0; }
+
+      .ledger tr.due { background: var(--wash); border-top: 2px solid var(--red); border-bottom: 2px solid var(--red); }
+      .ledger tr.due th, .ledger tr.due td { color: var(--red); }
+      .ledger tr.due td.num { font-size: 1.6rem; }
+      .due-tag {
+        display: inline-block; margin-top: 5px; font-family: var(--sans); font-size: 9px;
+        font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+        background: var(--red); color: var(--paper); padding: 3px 6px;
+      }
+
+      .note { margin-top: 22px; padding-left: 16px; border-left: 1px solid var(--red); font-size: 15px; font-style: italic; color: #3d382f; max-width: 62ch; }
+      .note b { font-style: normal; font-family: var(--sans); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); display: block; margin-bottom: 5px; }
+
+      .stop { margin-top: 34px; border: 1.5px solid var(--red); padding: 22px 24px; background: rgba(255, 255, 255, 0.35); }
+      .stop h3 { font-size: 1.5rem; font-weight: 500; margin: 0 0 6px; color: var(--red); }
+      .stop p { font-size: 15px; margin: 0; max-width: 60ch; }
+
+      footer.demo { margin-top: 40px; border-top: 3px solid var(--ink); padding-top: 12px; font-family: var(--sans); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+      @media (max-width: 720px) {
+        .row { grid-template-columns: 1fr; gap: 14px; padding: 30px 0; }
+        .rail { padding-top: 0; }
+        .ledger thead { display: none; }
+        .ledger tbody th { width: auto; display: block; padding-bottom: 2px; }
+        .ledger tbody td { display: block; padding-top: 0; }
+        .ledger td.num { text-align: left; padding-top: 6px; }
+        .exhibit { grid-template-columns: 1fr; gap: 6px; }
+      }
+
+            </style>
+  </head>
+  <body>
+    <div class="sim">
+      <b>Training simulation</b>
+      <span>A mock recovery portal for classroom use. Not a real service. No money moves, no data is collected.</span>
+    </div>
+
+    <div class="sheet">
+      <header class="masthead">
+        <p class="masthead__kicker">Consumer protection file · Exhibit copy</p>
+        <h1 class="org">Verityn Recovery Group</h1>
+        <p class="masthead__sub">Asset recovery &amp; restitution — client prospectus</p>
+        <span class="stamp">Simulation</span>
+      </header>
+
+      <section class="row">
+        <div class="rail"><b>§ 1</b> The offer</div>
+        <div>
+          <h2>We get your stolen money back.</h2>
+          <p class="deck">
+            Verityn traces funds lost to wire fraud, crypto scams and fake
+            investment platforms, then returns them to you. No court case, no
+            years of waiting.
+          </p>
+          <p class="byline">Ten-day average · 2,300 clients funded · Bonded &amp; insured</p>
+          <div class="cta-row">
+            <a class="btn" href="#file">Open the case file</a>
+            <a class="link" href="#note">Is this a scam? Read the exhibit note</a>
+          </div>
+
+          <div class="exhibit">
+            <span class="exhibit__tag">Exhibit A</span>
+            <div>
+              <p>
+                <strong>Every trust mark above is invented.</strong> There is no
+                "ten-day average" and no insurer behind "bonded". The review
+                count was typed into this page.
+              </p>
+              <p>
+                A real credential is a number you can look up in a public
+                register — a state licence, an SEC or FINRA record, a charity
+                filing. Anything that cannot be searched is decoration.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="row" id="file">
+        <div class="rail"><b>§ 2</b> Case file</div>
+        <div>
+          <div class="case-head">
+            <h2>VERITYN-DEMO-4471</h2>
+            <span class="status">Recovery approved</span>
+          </div>
+          <p class="case-sub">
+            Opened 2 November 2026 · Recovery officer: M. Vance ·
+            demo.client@example.com
+          </p>
+
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Detail</th>
+                <th scope="col" style="text-align: right">Recorded</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Case file no.</th>
+                <td class="detail">Opened at intake, no filing on record</td>
+                <td class="num id">VERITYN-DEMO-4471</td>
+              </tr>
+              <tr>
+                <th scope="row">Recovery total</th>
+                <td class="detail">Cleared and held in escrow</td>
+                <td class="num">$48,250.00</td>
+              </tr>
+              <tr>
+                <th scope="row">Total capital listed</th>
+                <td class="detail">Original loss, reported at intake</td>
+                <td class="num">$62,400.00</td>
+              </tr>
+              <tr class="due">
+                <th scope="row">Release fee</th>
+                <td class="detail">
+                  10% of recovery · due before transfer
+                  <span class="due-tag">Action required</span>
+                </td>
+                <td class="num">$4,825.00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note" id="note">
+            <b>Note § 2 — the arithmetic</b>
+            The "recovery" is $48,250 against a stated loss of $62,400, so the
+            firm claims to have recovered 77% of money that was reported stolen.
+            No account is named. The only figure that can actually move is the
+            release fee, and it moves from the client to the firm.
+          </div>
+
+          <div class="stop">
+            <h3>You never pay to be paid.</h3>
+            <p>
+              A legitimate recovery deducts its fee from funds already returned,
+              under a signed contract, by a firm whose licence you can search.
+              Any request to send money first is the fraud itself.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="demo">
+        <span>Direction A · Regulator's file</span>
+        <span>Verityn Recovery Group is fictional</span>
+      </footer>
+    </div>
+  </body>
+</html>

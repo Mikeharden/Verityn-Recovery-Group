@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Illustrated portrait of a case manager">
+  <defs>
+    <radialGradient id="bg" cx="60%" cy="24%" r="88%">
+      <stop offset="0" stop-color="#3a3f37"/>
+      <stop offset="0.55" stop-color="#232722"/>
+      <stop offset="1" stop-color="#131513"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ecdfb2" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ecdfb2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="50%" cy="44%" r="72%">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.5"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0cba8"/>
+      <stop offset="0.55" stop-color="#c6ad88"/>
+      <stop offset="1" stop-color="#947f60"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#383e36"/>
+      <stop offset="1" stop-color="#0f1110"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4ecc8" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ecdfb2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="340" cy="180" r="235" fill="url(#glow)"/>
+  <path d="M300 150 C188 150 160 246 172 344 C180 414 206 444 206 444 L232 352 L368 352 L394 444 C394 444 420 414 428 344 C440 246 412 150 300 150 Z" fill="#211f1c"/>
+  <path d="M96 600 C104 486 178 424 300 424 C422 424 496 486 504 600 Z" fill="url(#coat)"/>
+  <path d="M254 438 L300 540 L346 438 L322 426 L300 492 L278 426 Z" fill="#1d211d"/>
+  <path d="M264 352 L264 432 C264 454 336 454 336 432 L336 352 Z" fill="#ab9270"/>
+  <ellipse cx="300" cy="292" rx="94" ry="114" fill="url(#skin)"/>
+  <path d="M204 300 C196 216 238 160 300 160 C362 160 404 216 396 300 C390 258 366 232 300 232 C234 232 210 258 204 300 Z" fill="#26241f"/>
+  <path d="M196 306 C190 386 206 440 232 460 C218 414 214 362 216 306 Z" fill="#26241f"/>
+  <path d="M404 306 C410 386 394 440 368 460 C382 414 386 362 384 306 Z" fill="#26241f"/>
+  <ellipse cx="204" cy="300" rx="13" ry="21" fill="#ab9270"/>
+  <ellipse cx="396" cy="300" rx="13" ry="21" fill="#ab9270"/>
+  <path d="M212 206 C182 248 180 330 208 384" stroke="url(#rim)" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.85"/>
+  <path d="M248 356 C274 390 326 390 352 356 C342 402 258 402 248 356 Z" fill="#6f5c41" opacity="0.32"/>
+  <path d="M252 288 q18 -10 36 0" stroke="#5d4c37" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M312 288 q18 -10 36 0" stroke="#5d4c37" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M300 302 v26 q0 8 10 10" stroke="#8a7355" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M274 350 q26 15 52 0" stroke="#7a5f47" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect width="600" height="600" fill="url(#vig)"/>
+</svg>

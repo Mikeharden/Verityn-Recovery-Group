@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Contact — Verityn Recovery Group</title>
+    <meta
+      name="description"
+      content="How to begin a recovery case, what the STOP notice is, and how to reach the team."
+    />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="icon" href="assets/seal.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar__row">
+        <a class="brand" href="index.html">
+          <span class="brand__seal" aria-hidden="true">V</span>
+          <span class="brand__name"
+            >Verityn <span>Recovery Group</span></span
+          >
+        </a>
+        <nav aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="doc-head">
+        <div class="wrap">
+          <p class="kicker kicker--red">Contact</p>
+          <h1>Talk to a recovery officer</h1>
+          <p class="lede">
+            Tell us what happened. A specialist will review your case at no charge,
+            with zero obligations, and reply within one business day.
+          </p>
+          <div class="doc-head__meta">
+            <span>Free review</span>
+            <span>Confidential intake</span>
+            <span>No obligation</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="section" aria-labelledby="contact-heading">
+        <div class="wrap">
+          <h2 id="contact-heading" class="visually-hidden">Contact form</h2>
+
+          <div class="contactgrid">
+            <!-- ------------------------------------------------ form -->
+            <div id="contact-form-wrap">
+              <div
+                id="contact-form"
+                class="cform"
+                role="group"
+                aria-labelledby="contact-form-title"
+              >
+                <p class="kicker kicker--red">Case intake</p>
+                <h3 id="contact-form-title" style="margin-bottom: 16px">
+                  Request a free review
+                </h3>
+
+                <label class="field">
+                  <span>Full name</span>
+                  <input type="text" name="name" autocomplete="off" placeholder="Jane Doe" />
+                </label>
+
+                <label class="field">
+                  <span>Email address</span>
+                  <input
+                    type="email"
+                    name="email"
+                    autocomplete="off"
+                    placeholder="you@example.com"
+                  />
+                </label>
+
+                <label class="field">
+                  <span>Type of fraud</span>
+                  <select name="fraud_type">
+                    <option>Political donor fraud (fake PAC)</option>
+                    <option>Wire transfer fraud</option>
+                    <option>Romance scam</option>
+                    <option>Phishing / online fraud</option>
+                    <option>Corporate fraud</option>
+                    <option>Investment fraud</option>
+                    <option>Cryptocurrency scam</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Amount lost (USD)</span>
+                  <input
+                    type="text"
+                    name="amount"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    placeholder="246,800"
+                  />
+                </label>
+
+                <label class="field">
+                  <span>What happened?</span>
+                  <textarea
+                    name="story"
+                    rows="5"
+                    placeholder="Dates, committee or counterparty, payment method, and anything you have already reported."
+                  ></textarea>
+                </label>
+
+                <button
+                  class="btn btn--ink btn--block"
+                  type="button"
+                  id="contact-submit"
+                >
+                  Request a free review
+                </button>
+
+                <p class="fine" style="margin-top: 14px">
+                  By pressing this button you agree to be contacted about your
+                  case.
+                </p>
+              </div>
+            </div>
+
+            <!-- ------------------------------------------------ stop -->
+            <section id="contact-stop" class="stop" hidden aria-labelledby="contact-stop-title">
+              <p class="stop__tag">Stop</p>
+              <h2 id="contact-stop-title">That form sent nothing.</h2>
+              <p>
+                You pressed the only button on this page. There is no inbox, no
+                case management system, and no officer. This is the moment your
+                details would leave your hands.
+              </p>
+              <p>Look at what the form was built to collect:</p>
+              <ul>
+                <li>
+                  <strong>Your name and email</strong> — a verified contact for the
+                  next call, and for a list sold to other scammers.
+                </li>
+                <li>
+                  <strong>The amount you lost</strong> — this is a qualification
+                  score. It tells the caller how much you can be asked for.
+                </li>
+                <li>
+                  <strong>The type of fraud</strong> — selects the script. A donor
+                  gets a different story from a romance-scam victim.
+                </li>
+                <li>
+                  <strong>What happened</strong> — gives the caller your own words,
+                  which they will repeat back to you as proof they know your case.
+                </li>
+                <li>
+                  <strong>What you already reported</strong> — tells them which
+                  agencies to avoid naming and how much time they have.
+                </li>
+              </ul>
+              <div class="actions">
+                <button class="btn btn--paper" id="contact-reset" type="button">
+                  Back to the form
+                </button>
+              </div>
+            </section>
+
+            <!-- ------------------------------------------------ direct lines -->
+            <aside class="direct" aria-labelledby="direct-heading">
+              <p class="kicker kicker--red">Direct lines</p>
+              <h2 id="direct-heading" style="font-size: 1.5rem">Reach us</h2>
+              <dl class="rows">
+                <div class="rowline">
+                  <dt>Office</dt>
+                  <dd class="absent">Not listed</dd>
+                </div>
+                <div class="rowline">
+                  <dt>Phone</dt>
+                  <dd class="absent">Not listed</dd>
+                </div>
+                <div class="rowline">
+                  <dt>Email</dt>
+                  <dd class="absent">Not listed</dd>
+                </div>
+                <div class="rowline">
+                  <dt>Licence</dt>
+                  <dd class="absent">Not listed</dd>
+                </div>
+                <div class="rowline">
+                  <dt>Response time</dt>
+                  <dd>Within 24 hours</dd>
+                </div>
+              </dl>
+
+              <h3 style="margin-top: 24px; font-size: 1.1rem">
+                What a real firm gives you
+              </h3>
+              <ul class="checklist">
+                <li>A registered office address you can visit or post to.</li>
+                <li>A landline and a named person, not a messaging app.</li>
+                <li>A licence or registration number you can search.</li>
+                <li>A written engagement letter with the fee in it.</li>
+                <li>No request for money before recovery.</li>
+              </ul>
+            </aside>
+          </div>
+
+          </div>
+</section>
+<!-- ------------------------------------------------------------ footer -->
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand__seal" aria-hidden="true">V</span>
+          <span class="brand__name">Verityn <span>Recovery Group</span></span>
+        </a>
+        <p class="footer__desc">
+          Professional fund recovery with global reach. We specialize in recovering
+          funds lost to financial fraud and scams.
+        </p>
+        <div class="footer__socials">
+          <a href="#" class="footer__soc" aria-label="Twitter"><span aria-hidden="true">X</span></a>
+          <a href="#" class="footer__soc" aria-label="LinkedIn"><span aria-hidden="true">in</span></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__title">Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__title">Services</h4>
+        <ul>
+          <li><a href="#">Wire Fraud</a></li>
+          <li><a href="#">Romance Scams</a></li>
+          <li><a href="#">Crypto Recovery</a></li>
+          <li><a href="#">Investment Fraud</a></li>
+          <li><a href="#">Corporate Fraud</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__title">Contact</h4>
+        <p class="footer__contact">
+          <span>Ghostclipse@gmail.com</span><br />
+          <span>+1 (213) 872-4702</span><br />
+          <span>Washington, DC</span>
+        </p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">&#169; 2026 Verityn Recovery Group. All rights reserved.</p>
+      <div class="footer__links">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+      </main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Illustrated portrait of a recovery officer">
+  <defs>
+    <radialGradient id="bg" cx="62%" cy="26%" r="85%">
+      <stop offset="0" stop-color="#3b4038"/>
+      <stop offset="0.55" stop-color="#242823"/>
+      <stop offset="1" stop-color="#141614"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ecdfb2" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#ecdfb2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="50%" cy="44%" r="72%">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.5"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8c4a0"/>
+      <stop offset="0.55" stop-color="#bfa781"/>
+      <stop offset="1" stop-color="#8f7a5a"/>
+    </linearGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#343a33"/>
+      <stop offset="1" stop-color="#101210"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4ecc8" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ecdfb2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="365" cy="185" r="235" fill="url(#glow)"/>
+  <path d="M96 600 C104 486 178 424 300 424 C422 424 496 486 504 600 Z" fill="url(#suit)"/>
+  <path d="M262 440 L300 522 L338 440 L318 428 L300 470 L282 428 Z" fill="#20241f"/>
+  <path d="M300 470 L288 502 L300 568 L312 502 Z" fill="#8e7f56"/>
+  <path d="M264 352 L264 430 C264 452 336 452 336 430 L336 352 Z" fill="#a48d69"/>
+  <ellipse cx="300" cy="292" rx="98" ry="118" fill="url(#skin)"/>
+  <path d="M202 288 C196 214 236 166 300 166 C364 166 404 214 398 288 C398 246 372 226 300 226 C228 226 202 246 202 288 Z" fill="#2c2b26"/>
+  <ellipse cx="203" cy="300" rx="14" ry="22" fill="#a48d69"/>
+  <ellipse cx="397" cy="300" rx="14" ry="22" fill="#a48d69"/>
+  <path d="M212 208 C180 250 178 332 206 384" stroke="url(#rim)" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.85"/>
+  <path d="M244 356 C272 392 328 392 356 356 C344 404 256 404 244 356 Z" fill="#6f5c41" opacity="0.35"/>
+  <path d="M250 286 q19 -11 38 0" stroke="#5d4c37" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M312 286 q19 -11 38 0" stroke="#5d4c37" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M300 300 v26 q0 8 10 10" stroke="#8a7355" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M272 350 q28 16 56 0" stroke="#7a5f47" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect width="600" height="600" fill="url(#vig)"/>
+</svg>

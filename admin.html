@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Admin — Verityn Recovery Group</title>
+    <meta
+      name="description"
+      content="Owner control panel: manage friend accounts and edit each friend's dashboard figures and text."
+    />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="icon" href="assets/seal.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="admin-page">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar__row">
+        <a class="brand" href="index.html">
+          <span class="brand__seal" aria-hidden="true">V</span>
+          <span class="brand__name">Verityn <span>Recovery Group</span></span>
+        </a>
+        <nav aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="faq.html">FAQ</a>
+          <a href="portal.html">Portal</a>
+          <a href="#" id="nav-signout" hidden>Sign out</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="login-band" id="admin-denied">
+      <div class="wrap">
+        <div id="login-form" class="login auth-card" role="group" aria-labelledby="login-title">
+          <div class="auth-brand">
+            <div class="auth-logo" aria-hidden="true">
+              <img
+                src="assets/seal.svg"
+                alt="Verityn Recovery Group"
+                width="50"
+                height="50"
+              />
+            </div>
+            <p class="auth-sitename">Verityn Recovery Group</p>
+            <p class="auth-sub">Owner access</p>
+          </div>
+          <p id="login-msg" class="fine" style="margin-bottom:8px;min-height:1.2em;"></p>
+          <p class="kicker kicker--red">Administrator sign-in required</p>
+          <h1 id="login-title">Sign in to your admin panel</h1>
+          <p class="fine" style="margin-bottom: 16px">
+            Sign in with an owner account to manage client dashboards.
+          </p>
+          <label class="field">
+            <span>Email address</span>
+            <input type="email" name="email" autocomplete="off" placeholder="you@example.com" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="off" placeholder="••••••••••••" />
+          </label>
+          <button class="btn btn--gold btn--block btn--lg" type="button" id="login-submit">Access admin panel</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="admin-body" hidden>
+      <div class="admin-wrap">
+        <aside class="admin-sidebar">
+          <div class="topbar" style="margin-bottom:16px;">
+            <div>
+              <div style="font-weight:700;">Verityn Admin</div>
+              <div class="small muted">Owner control panel</div>
+            </div>
+            <span id="storage-badge" class="badge"></span>
+          </div>
+
+          <div class="field" style="margin-bottom:8px;">
+            <label for="user-search">Search friends</label>
+            <input type="text" id="user-search" placeholder="Filter by name or email" />
+          </div>
+
+          <div class="btn-row" style="margin-bottom:14px;">
+            <button class="btn btn--gold btn--sm" id="btn-create-user">+ Create friend</button>
+          </div>
+
+          <h3 style="font-size:14px;margin:16px 0 6px 0;">Friends / clients</h3>
+          <p class="small muted" style="margin-bottom:10px;">Each person who signed up on portal.html appears here. Select one to edit their profile and dashboard.</p>
+          <ul class="user-list" id="user-list"></ul>
+          <div id="user-empty" class="small muted" hidden>No friends found.</div>
+
+          <div style="margin-top:22px;border-top:1px solid var(--a-line);padding-top:12px;">
+            <h3 style="font-size:14px;">Create a friend account</h3>
+            <form id="create-user-form" class="form-grid">
+              <div class="field"><label>Full name</label><input type="text" name="name" required /></div>
+              <div class="field"><label>Email</label><input type="email" name="email" required /></div>
+              <div class="field"><label>Password (min 10 chars)</label><input type="password" name="password" required /></div>
+              <button class="btn btn--gold" type="submit">Create account</button>
+            </form>
+          </div>
+        </aside>
+
+        <main class="admin-main">
+          <div class="callout callout--info" id="editor-status">
+            <span>Select a friend to edit their profile and dashboard.</span>
+          </div>
+
+          <div id="editor-wrap" hidden>
+            <div class="admin-heading">
+              <div>
+                <h2 id="editor-title">Editing dashboard</h2>
+                <p class="small muted" id="editor-sub"></p>
+              </div>
+              <div class="btn-row" style="margin-top:0;">
+                <a class="btn btn--sm" id="btn-open-dashboard" target="_blank" rel="noopener">Open friend's dashboard &nearr;</a>
+                <button class="btn btn--accent" id="btn-save">Save changes</button>
+                <span id="dirty-badge" class="badge badge--dirty" hidden>Unsaved changes</span>
+              </div>
+            </div>
+
+            <div id="save-msg" class="callout" hidden></div>
+
+            <div class="admin-card">
+              <h3>Account</h3>
+              <p class="small muted">This person signs in with these details.</p>
+              <div class="form-row">
+                <div class="field">
+                  <label for="prof-name">Full name</label>
+                  <input type="text" id="prof-name" />
+                </div>
+                <div class="field">
+                  <label for="prof-email">Email address</label>
+                  <input type="email" id="prof-email" />
+                </div>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn--sm" type="button" id="btn-reset-password">Reset password</button>
+                <button class="btn btn--danger btn--sm" type="button" id="btn-delete-user">Delete friend</button>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <h3>Top figures (4 cards)</h3>
+              <p class="small muted">
+                The four big cards at the top of their dashboard. Heading = the card title, Amount = the
+                big figure, Small print = the caption under it, Top color = the strip along the card's
+                top edge. Leave a card blank and it won't be shown.
+              </p>
+              <div id="stat-cards"></div>
+            </div>
+
+            <div class="admin-card">
+              <h3>Case header</h3>
+              <p class="small muted">Shown in the grey bar at the top of their dashboard.</p>
+              <div class="form-row form-row--3">
+                <div class="field">
+                  <label for="case-title">Case number</label>
+                  <input type="text" id="case-title" />
+                </div>
+                <div class="field">
+                  <label for="case-status">Status</label>
+                  <input type="text" id="case-status" />
+                </div>
+                <div class="field">
+                  <label for="case-officer">Recovery officer</label>
+                  <input type="text" id="case-officer" />
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <h3>Bottom message</h3>
+              <p class="small muted">
+                A short call-to-action at the bottom of their dashboard. Leave it blank and nothing is shown.
+              </p>
+              <div class="field">
+                <label for="cta-title">Heading</label>
+                <input type="text" id="cta-title" />
+              </div>
+              <div class="field">
+                <label for="cta-body">Message</label>
+                <textarea id="cta-body" rows="3"></textarea>
+              </div>
+              <div class="field">
+                <label for="cta-primary">Button label</label>
+                <input type="text" id="cta-primary" />
+              </div>
+            </div>
+
+            <details class="admin-card" id="advanced-wrap">
+              <summary>Advanced (raw JSON)</summary>
+              <p class="small muted">
+                Only if you know what you're doing. The fields above edit this same data; pasting a full
+                setup here replaces it.
+              </p>
+              <textarea id="editor-json" spellcheck="false"></textarea>
+              <div class="btn-row">
+                <button class="btn btn--sm" type="button" id="btn-apply-json">Apply JSON</button>
+                <button class="btn btn--danger btn--sm" type="button" id="btn-reset-defaults">Reset to default template</button>
+              </div>
+            </details>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="admin.js" defer></script>
+    <script src="pw-toggle.js" defer></script>
+  </body>
+</html>

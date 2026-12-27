@@ -1,0 +1,17 @@
+{
+  "name": "verityn-recovery-group",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "better-sqlite3": "^13.2.0"
+  }
+}
