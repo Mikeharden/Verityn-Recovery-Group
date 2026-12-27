@@ -1,13 +1,13 @@
-// Blank default dashboard config. New accounts start empty; the owner fills in
-// each friend's figures and text from the admin panel. No case data is invented
-// by the site itself.
+// Default dashboard config: the starter content every new account begins with.
+// The top stat cards start empty; the owner fills them in per friend from the
+// admin panel. Everything else is a pre-filled template so there is less to type.
 export const PORTAL_DEFAULTS = {
   caseHeader: {
     kicker: 'Case file',
-    title: '',
-    status: '',
-    email: 'client@example.com', // placeholder only; replaced with the user's own email
-    officer: '',
+    title: 'VERITYN-4471',
+    status: 'Recovery approved',
+    email: 'client@example.com', // placeholder; replaced with the user's own email
+    officer: 'M. Vance',
     officerLabel: 'Recovery officer:',
     signedInAs: 'Signed in as',
     signoutLabel: 'Sign out',
@@ -16,56 +16,81 @@ export const PORTAL_DEFAULTS = {
   ledger: {
     title: 'Case ledger',
     columns: ['Stage', 'Status', 'Recovery', 'Release fee', 'Updated'],
-    rows: [],
+    rows: [
+      { stage: 'Intake', status: 'Opened', pill: 'pill--case_opened', recovery: '$0.00', fee: '$0.00', updated: '2 Nov 2026' },
+      { stage: 'Loss traced', status: 'Investigating', pill: 'pill--undergoing_investigation', recovery: '$0.00', fee: '$0.00', updated: '9 Nov 2026' },
+      { stage: 'Escrow', status: 'Escrowed', pill: 'pill--approved', recovery: '$187,450.00', fee: '$18,745.00', updated: '21 Nov 2026' },
+      { stage: 'Release', status: 'Pending', pill: 'pill--pending', recovery: '$0.00', fee: '$18,745.00', updated: 'Pending' },
+    ],
   },
   summary: {
     org: 'Verityn Recovery Group',
-    fileLabel: '',
-    figs: [],
+    fileLabel: 'File 4471 · political donation fraud',
+    figs: [
+      { label: 'Case file no.', note: 'Opened 2 November 2026', value: '4471', valueDecimals: '.00', isId: true },
+      { label: 'Recovery total', note: 'Cleared and held in escrow', value: '$187,450', valueDecimals: '.00' },
+      { label: 'Total capital listed', note: 'Donations to Liberty Future Fund PAC', value: '$246,800', valueDecimals: '.00' },
+      { label: 'Release fee', note: '10% of recovery · due before transfer', value: '$18,745', valueDecimals: '.00', due: true },
+    ],
   },
   cta: {
-    kicker: '',
-    title: '',
-    body: '',
-    primary: '',
-    secondary: '',
+    kicker: 'Next step',
+    title: 'Release your recovered funds',
+    body: 'The recovery balance is cleared and held in escrow. The release fee is the only amount standing between you and your funds.',
+    primary: 'Pay release fee',
+    secondary: 'Return to home',
   },
   cases: {
     kicker: 'My cases',
     title: 'Case files',
-    sub: '',
-    count: '',
+    sub: 'Every file linked to client@example.com.',
+    count: '2 files',
     tableTitle: 'Open and closed files',
     columns: ['File', 'Type', 'Status', 'Recovery', 'Release fee'],
-    rows: [],
+    rows: [
+      { file: 'VERITYN-4471', type: 'Political donor fraud', status: 'Recovery approved', pill: 'pill--approved', recovery: '$187,450.00', fee: '$18,745.00' },
+      { file: 'VERITYN-3902', type: 'Wire transfer fraud', status: 'Pending', pill: 'pill--pending', recovery: '$0.00', fee: '$0.00' },
+    ],
   },
   kyc: {
     kicker: 'Compliance',
     title: 'KYC verification',
-    sub: '',
-    status: '',
-    pill: '',
+    sub: 'Checks completed 4 November 2026.',
+    status: 'Verified',
+    pill: 'pill--approved',
     logTitle: 'Verification log',
     columns: ['Check', 'Result', 'Date'],
-    rows: [],
+    rows: [
+      { check: 'Identity document', result: 'Passed', pill: 'pill--approved', date: '2 Nov 2026' },
+      { check: 'Address', result: 'Passed', pill: 'pill--approved', date: '3 Nov 2026' },
+      { check: 'Source of funds', result: 'Passed', pill: 'pill--approved', date: '4 Nov 2026' },
+    ],
   },
   documents: {
     kicker: 'Files',
     title: 'Documents',
-    sub: '',
-    count: '',
+    sub: 'Case file VERITYN-4471.',
+    count: '4 files',
     tableTitle: 'Case documents',
     columns: ['Document', 'Type', 'Added', 'Status'],
-    rows: [],
+    rows: [
+      { document: 'Engagement letter', type: 'PDF', added: '2 Nov 2026', status: 'Signed', pill: 'pill--approved' },
+      { document: 'Case ledger', type: 'PDF', added: '21 Nov 2026', status: 'Current', pill: 'pill--approved' },
+      { document: 'Escrow statement', type: 'PDF', added: '21 Nov 2026', status: 'Current', pill: 'pill--approved' },
+      { document: 'Release authorisation', type: 'PDF', added: '—', status: 'Awaiting fee', pill: 'pill--pending' },
+    ],
   },
   settings: {
     kicker: 'Account',
     title: 'Settings',
-    sub: '',
+    sub: 'Profile and case preferences.',
     tableTitle: 'Profile',
     rows: [
-      { label: 'Name', value: '' },
-      { label: 'Email', value: '' },
+      { label: 'Name', value: 'Client User' },
+      { label: 'Email', value: 'client@example.com' },
+      { label: 'Phone', value: '+1 (213) 872-4702' },
+      { label: 'Recovery officer', value: 'M. Vance' },
+      { label: 'Case', value: 'VERITYN-4471' },
     ],
     sessionTitle: 'Session',
     sessionBody: 'Signing out returns you to the client login.',
