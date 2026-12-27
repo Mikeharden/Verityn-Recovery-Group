@@ -19,8 +19,8 @@ export const PORTAL_DEFAULTS = {
     rows: [
       { stage: 'Intake', status: 'Opened', pill: 'pill--case_opened', recovery: '$0.00', fee: '$0.00', updated: '2 Nov 2026' },
       { stage: 'Loss traced', status: 'Investigating', pill: 'pill--undergoing_investigation', recovery: '$0.00', fee: '$0.00', updated: '9 Nov 2026' },
-      { stage: 'Escrow', status: 'Escrowed', pill: 'pill--approved', recovery: '$187,450.00', fee: '$18,745.00', updated: '21 Nov 2026' },
-      { stage: 'Release', status: 'Pending', pill: 'pill--pending', recovery: '$0.00', fee: '$18,745.00', updated: 'Pending' },
+      { stage: 'Escrow', status: 'Escrowed', pill: 'pill--approved', recovery: '$0.00', fee: '$0.00', updated: '21 Nov 2026' },
+      { stage: 'Release', status: 'Pending', pill: 'pill--pending', recovery: '$0.00', fee: '$0.00', updated: 'Pending' },
     ],
   },
   summary: {
@@ -28,9 +28,9 @@ export const PORTAL_DEFAULTS = {
     fileLabel: 'File 4471 · political donation fraud',
     figs: [
       { label: 'Case file no.', note: 'Opened 2 November 2026', value: '4471', valueDecimals: '.00', isId: true },
-      { label: 'Recovery total', note: 'Cleared and held in escrow', value: '$187,450', valueDecimals: '.00' },
-      { label: 'Total capital listed', note: 'Donations to Liberty Future Fund PAC', value: '$246,800', valueDecimals: '.00' },
-      { label: 'Release fee', note: '10% of recovery · due before transfer', value: '$18,745', valueDecimals: '.00', due: true },
+      { label: 'Recovery total', note: 'Cleared and held in escrow', value: '$0', valueDecimals: '.00' },
+      { label: 'Total capital listed', note: 'Donations to Liberty Future Fund PAC', value: '$0', valueDecimals: '.00' },
+      { label: 'Release fee', note: '10% of recovery · due before transfer', value: '$0', valueDecimals: '.00', due: true },
     ],
   },
   cta: {
@@ -48,7 +48,7 @@ export const PORTAL_DEFAULTS = {
     tableTitle: 'Open and closed files',
     columns: ['File', 'Type', 'Status', 'Recovery', 'Release fee'],
     rows: [
-      { file: 'VERITYN-4471', type: 'Political donor fraud', status: 'Recovery approved', pill: 'pill--approved', recovery: '$187,450.00', fee: '$18,745.00' },
+      { file: 'VERITYN-4471', type: 'Political donor fraud', status: 'Recovery approved', pill: 'pill--approved', recovery: '$0.00', fee: '$0.00' },
       { file: 'VERITYN-3902', type: 'Wire transfer fraud', status: 'Pending', pill: 'pill--pending', recovery: '$0.00', fee: '$0.00' },
     ],
   },
